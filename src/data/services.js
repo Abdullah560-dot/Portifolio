@@ -5,7 +5,7 @@ import {
 export const services = [
   {
     id: 1,
-    title: 'Front-End Development',
+    title: 'Full-Stack Development',
     description: 'Building modern, responsive web applications using React, Next.js, and cutting-edge technologies with a focus on performance and user experience.',
     icon: Monitor,
     features: ['React & Next.js', 'Component Architecture', 'Responsive Design', 'TypeScript'],

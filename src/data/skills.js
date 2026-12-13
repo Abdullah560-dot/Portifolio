@@ -30,7 +30,7 @@ export const skillCategories = [
   },
   {
     id: 'frameworks',
-    name: 'Front-End Frameworks',
+    name: 'Full-Stack Frameworks',
     icon: Layout,
     skills: [
       { name: 'React.js', level: 95 },

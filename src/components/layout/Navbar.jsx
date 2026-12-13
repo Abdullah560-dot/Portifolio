@@ -20,34 +20,51 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const observers = [];
-
-    navLinks.forEach(({ id }) => {
-      const el = document.getElementById(id);
-
-      if (!el) return;
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveSection(id);
-          }
-        },
-        {
-          threshold: 0.3,
-          rootMargin: "-80px 0px -50% 0px",
+    const observedSections = new Set();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
         }
-      );
+      },
+      {
+        threshold: 0.3,
+        rootMargin: "-80px 0px -50% 0px",
+      }
+    );
 
-      observer.observe(el);
-      observers.push(observer);
-    });
+    const observeSections = () => {
+      observedSections.forEach((section) => {
+        if (!section.isConnected) {
+          observer.unobserve(section);
+          observedSections.delete(section);
+        }
+      });
 
-    return () => observers.forEach((o) => o.disconnect());
+      navLinks.forEach(({ id }) => {
+        const section = document.getElementById(id);
+        if (!section || observedSections.has(section)) return;
+
+        observer.observe(section);
+        observedSections.add(section);
+      });
+    };
+
+    observeSections();
+    const main = document.querySelector("main");
+    const mutationObserver = new MutationObserver(observeSections);
+    if (main) mutationObserver.observe(main, { childList: true, subtree: true });
+
+    return () => {
+      mutationObserver.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   const scrollToSection = (id) => {
-    const el = document.getElementById(id);
+    const el =
+      document.getElementById(id) ||
+      document.querySelector(`[data-section-id="${id}"]`);
 
     if (el) {
       setIsMobileOpen(false);

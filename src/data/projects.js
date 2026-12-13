@@ -6,7 +6,6 @@ export const projects = [
       "A full-stack travel platform combining a responsive landing page with an advanced administration dashboard for complete content management and SEO optimization.",
     description:
       "Designed and developed a full-stack travel platform consisting of a responsive landing page and an advanced administration dashboard. Implemented complete content management capabilities including services, travel offers, destinations, galleries, customer requests, and SEO configuration. Built scalable REST APIs and dynamic content workflows, enabling non-technical administrators to manage and update the entire website from a centralized dashboard.",
-    image: "/projects/hammadeh-travel.webp",
     tech: [
       "React.js",
       "Tailwind CSS",
@@ -42,7 +41,6 @@ export const projects = [
       "An enterprise-grade construction management dashboard enabling project tracking, contractor management, material monitoring, and real-time budget control across multiple construction sites.",
     description:
       "Built an enterprise-grade construction management dashboard for Captal, enabling project tracking, contractor management, material monitoring, and real-time budget control across multiple construction sites. The platform centralizes operational data and provides instant insights into project progress, costs, and resource utilization.",
-    image: "/projects/captal-construction.webp",
     tech: [
       "React.js",
       "Redux Toolkit",
@@ -79,7 +77,6 @@ export const projects = [
       "A comprehensive administration dashboard for the Al-Safeer Delivery Platform, enabling full management of restaurants, products, categories, delivery zones, and customer operations with real-time visibility.",
     description:
       "Developed and maintained a comprehensive administration dashboard for the Al-Safeer Delivery Platform, enabling full management of restaurants, products, categories, delivery zones, and customer operations. The system provided administrators with real-time visibility into orders, user activity, and business performance through an intuitive and scalable interface.",
-    image: "/projects/al-safeer-delivery.webp",
     tech: [
       "React.js",
       "Redux Toolkit",
@@ -119,7 +116,6 @@ export const projects = [
       "An immersive and interactive landing page showcasing Apple's MacBook product with stunning 3D visualizations, smooth animations, and engaging product demonstrations.",
     description:
       "Developed a premium landing page for MacBook featuring interactive 3D product visualization with smooth parallax scrolling and scroll-triggered animations. The page delivers an engaging user experience with dynamic content transitions, immersive visuals, and seamless performance across all devices.",
-    image: "/projects/mackbook-landing.webp",
     tech: ["React.js", "Three.js", "GSAP", "Tailwind CSS"],
     category: "Web App",
     challenges: [
@@ -148,7 +144,6 @@ export const projects = [
       "A full-stack real-time chat application enabling instant messaging between users with live online status updates, secure authentication, and responsive modern UI.",
     description:
       "Developed a full-stack real-time chat application enabling instant messaging between users with live online status updates. Implemented secure authentication, real-time communication using Socket.IO, and a responsive modern UI. The application supports user management, message persistence, and seamless real-time interactions.",
-    image: "/projects/realtime-chat.webp",
     tech: [
       "React.js",
       "Tailwind CSS",
@@ -186,7 +181,6 @@ export const projects = [
       "Developed multiple enterprise-grade administration dashboards for various companies, showcasing expertise in building scalable, data-intensive applications tailored to different business domains.",
     description:
       "Successfully designed and deployed multiple enterprise dashboards for diverse industries including delivery platforms, construction management, travel administration, and business operations. Each dashboard was built with scalable architecture, real-time data management, role-based access control, and intuitive UI/UX. These projects demonstrate proficiency in handling complex requirements, managing large datasets, and delivering production-grade solutions.",
-    image: "/projects/multiple-dashboards.webp",
     tech: [
       "React.js",
       "Redux Toolkit",

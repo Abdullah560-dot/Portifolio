@@ -1,13 +1,16 @@
 import { useEffect } from "react";
+import { useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink, Code2 } from "lucide-react";
 import Badge from "./Badge";
-import Button from "./Button";
 
 export default function Modal({ project, isOpen, onClose }) {
+  const closeButtonRef = useRef(null);
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
+      closeButtonRef.current?.focus();
     } else {
       document.body.style.overflow = "";
     }
@@ -53,6 +56,7 @@ export default function Modal({ project, isOpen, onClose }) {
           >
             {/* Close button */}
             <button
+              ref={closeButtonRef}
               onClick={onClose}
               className="absolute top-4 right-4 z-20 p-2 rounded-full bg-surface-light/80 backdrop-blur-sm text-muted hover:text-text transition-colors cursor-pointer"
               aria-label="Close modal"
@@ -150,26 +154,26 @@ export default function Modal({ project, isOpen, onClose }) {
               {/* Actions */}
               <div className="flex flex-wrap gap-3 pt-4 border-t border-border">
                 {project.liveUrl && project.liveUrl !== "#" && (
-                  <Button icon={ExternalLink} size="sm">
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Live Demo
-                    </a>
-                  </Button>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-primary to-primary-dark text-white hover:shadow-[0_0_30px_rgba(139,92,246,0.4)] transition-all duration-300"
+                  >
+                    <ExternalLink className="w-5 h-5" />
+                    Live Demo
+                  </a>
                 )}
                 {project.githubUrl && project.githubUrl !== "#" && (
-                  <Button variant="secondary" icon={Code2} size="sm">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Source Code
-                    </a>
-                  </Button>
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-surface-light text-text border border-border hover:border-primary/40 transition-all duration-300"
+                  >
+                    <Code2 className="w-5 h-5" />
+                    Source Code
+                  </a>
                 )}
               </div>
             </div>

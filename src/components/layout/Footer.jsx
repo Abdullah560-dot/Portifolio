@@ -81,7 +81,7 @@ export default function Footer() {
               ))}
             </div>
             <p className="text-sm text-muted">
-              abdullah@example.com
+              akakeh560@gmail.com
             </p>
           </motion.div>
         </motion.div>

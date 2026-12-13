@@ -8,7 +8,6 @@ import { timeline } from "@/data/timeline";
 import {
   fadeInUp,
   slideInLeft,
-  slideInRight,
   staggerContainer,
   viewportConfig,
 } from "@/utils/animations";
@@ -24,7 +23,7 @@ export default function About() {
         <SectionHeading
           label="About Me"
           title="Crafting Digital Experiences"
-          subtitle="A Front-End Developer passionate about building performant, accessible, and beautifully engineered web applications."
+          subtitle="A Full-Stack Developer passionate about building performant, accessible, and beautifully engineered web applications."
         />
 
         {/* Bento Grid */}
@@ -47,7 +46,7 @@ export default function About() {
                   <span className="text-text font-semibold">
                     Abdullah Kaaka
                   </span>
-                  , a Front-End Developer who approaches web development with an
+                  , a Full-Stack Developer who approaches web development with an
                   engineering mindset. I don't just write code — I architect
                   solutions that are maintainable, scalable, and built to last.
                 </p>
@@ -84,7 +83,7 @@ export default function About() {
           >
             {/* Top Row Stats */}
             <div className="grid grid-cols-2 gap-6">
-              {stats.slice(0, 2).map((stat, i) => (
+              {stats.slice(0, 2).map((stat) => (
                 <motion.div
                   key={stat.id}
                   variants={fadeInUp}

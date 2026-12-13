@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Download, Send, Eye } from "lucide-react";
+import { ArrowDown, Download, Eye } from "lucide-react";
 import Button from "@/components/ui/Button";
 import GradientText from "@/components/ui/GradientText";
 import AuroraBackground from "@/components/effects/AuroraBackground";
@@ -92,7 +92,7 @@ export default function Hero() {
               <div className="flex items-center justify-center gap-2 sm:gap-4 text-sm sm:text-lg md:text-2xl text-text-secondary">
                 <div className="hidden sm:block h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-primary/60" />
                 <span className="font-light tracking-wide">
-                  Front-End Developer
+                  Full-Stack Developer
                 </span>
                 <div className="hidden sm:block h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-primary/60" />
               </div>

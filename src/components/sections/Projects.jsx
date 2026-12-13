@@ -76,6 +76,15 @@ export default function Projects() {
                 <Card
                   className="group h-full flex flex-col cursor-pointer"
                   onClick={() => setSelectedProject(project)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      setSelectedProject(project);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View details for ${project.title}`}
                 >
                   {/* Project image area */}
                   <div className="relative h-48 bg-gradient-to-br from-primary/10 to-accent/5 overflow-hidden rounded-t-[1.5rem] border-b border-white/[0.05]">

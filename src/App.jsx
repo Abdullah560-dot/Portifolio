@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -22,8 +22,49 @@ const Contact = lazy(() => import('@/components/sections/Contact'));
 
 function SectionFallback() {
   return (
-    <div className="min-h-[40vh] flex items-center justify-center">
+    <div className="min-h-[65svh] flex items-center justify-center">
       <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+    </div>
+  );
+}
+
+function DeferredSection({ id, component: Component }) {
+  const sectionRef = useRef(null);
+  const [shouldLoad, setShouldLoad] = useState(
+    () => typeof IntersectionObserver === 'undefined'
+  );
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    if (!('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={sectionRef}
+      data-section-id={id}
+      className="min-h-[65svh]"
+    >
+      {shouldLoad && (
+        <Suspense fallback={<SectionFallback />}>
+          <Component />
+        </Suspense>
+      )}
     </div>
   );
 }
@@ -75,30 +116,14 @@ function App() {
         <Suspense fallback={<SectionFallback />}>
           <Hero />
         </Suspense>
-        <Suspense fallback={<SectionFallback />}>
-          <About />
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
-          <Skills />
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
-          <Projects />
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
-          <Services />
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
-          <Process />
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
-          <Philosophy />
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
-          <Testimonials />
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
-          <Contact />
-        </Suspense>
+        <DeferredSection id="about" component={About} />
+        <DeferredSection id="skills" component={Skills} />
+        <DeferredSection id="projects" component={Projects} />
+        <DeferredSection id="services" component={Services} />
+        <DeferredSection id="process" component={Process} />
+        <DeferredSection id="philosophy" component={Philosophy} />
+        <DeferredSection id="testimonials" component={Testimonials} />
+        <DeferredSection id="contact" component={Contact} />
       </main>
 
       <Footer />

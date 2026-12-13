@@ -21,7 +21,7 @@ export default function LoadingScreen() {
         </div>
         <div className="text-left leading-tight">
           <p className="text-sm font-semibold text-text">Abdullah Kaaka</p>
-          <p className="text-xs text-muted">Front-End Developer</p>
+          <p className="text-xs text-muted">Full-Stack Developer</p>
         </div>
       </div>
     </div>

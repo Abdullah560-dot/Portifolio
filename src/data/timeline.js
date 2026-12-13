@@ -2,7 +2,7 @@ export const timeline = [
   {
     id: 1,
     year: "2024-2025",
-    title: "Junior Front-End Developer",
+    title: "Junior Full-Stack Developer",
     company: "Prootech Agency",
     description:
       "Developed and maintained custom business management dashboards for a Saudi company. Built a comprehensive construction management system managing materials, suppliers, clients, project orders, and financial workflows. Implemented responsive interfaces using React, TypeScript, and Tailwind CSS. Integrated REST APIs and optimized performance for seamless user experience.",
@@ -10,7 +10,7 @@ export const timeline = [
   {
     id: 2,
     year: "2025-2026",
-    title: "Mid-Level Front-End Developer",
+    title: "Mid-Level Full-Stack Developer",
     company: "Freelance - Saudi Client",
     description:
       "Developed and maintained responsive web applications using React, TypeScript, and Tailwind CSS. Built multiple dashboards and business management systems across different industries. Integrated REST APIs and implemented efficient state management using Redux Toolkit and React Query. Collaborated with designers and stakeholders to deliver high-quality user experiences aligned with business objectives.",

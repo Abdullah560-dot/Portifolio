@@ -12,6 +12,8 @@ const Input = forwardRef(({ label, error, id, className, ...props }, ref) => {
       <input
         ref={ref}
         id={id}
+        aria-invalid={error ? "true" : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
           'w-full px-4 py-3 rounded-xl',
           'bg-surface-light/50 border border-border',
@@ -25,7 +27,7 @@ const Input = forwardRef(({ label, error, id, className, ...props }, ref) => {
         {...props}
       />
       {error && (
-        <p className="text-xs text-error mt-1">{error}</p>
+        <p id={`${id}-error`} className="text-xs text-error mt-1" role="alert">{error}</p>
       )}
     </div>
   );
@@ -44,6 +46,8 @@ export const Textarea = forwardRef(({ label, error, id, className, ...props }, r
       <textarea
         ref={ref}
         id={id}
+        aria-invalid={error ? "true" : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
           'w-full px-4 py-3 rounded-xl resize-none',
           'bg-surface-light/50 border border-border',
@@ -57,7 +61,7 @@ export const Textarea = forwardRef(({ label, error, id, className, ...props }, r
         {...props}
       />
       {error && (
-        <p className="text-xs text-error mt-1">{error}</p>
+        <p id={`${id}-error`} className="text-xs text-error mt-1" role="alert">{error}</p>
       )}
     </div>
   );
